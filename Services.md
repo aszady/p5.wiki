@@ -1,0 +1,83 @@
+# Services
+There are following services in the project:
+
+## Obliczajka (model #1)
+
+This service is a connection between edge service and database. 
+It is responsible for computations and translations of data from *YACS* database to API-friendly format.
+When it does not find a required *Crodis* in database in sends a request to *Updater* and then it looks for it again.
+
+**Code name**
+
+`obliczajkas-model1`
+
+**API**
+ 
+* Please call:
+`GET /point?latitude={}&longitude={}`
+to get your *Crodis*
+
+## YACS
+*Yet Another Crodis Storage* is database service responsible for keeping recently downloaded meteorological data.
+It deletes it after 1 hour.
+
+**Code name**
+
+`yacs`
+
+**API**
+* Please call:
+`GET /?latitude={}&longitude={}`
+to get your *Crodis*.
+* Please call:
+`PUT /`
+to make your *Crodis* safe.
+
+## Updater
+It is responsible for updating the *YACS* database. 
+After being asked for update in a specified point it sends a request to translators 
+and saves delivered *Crodises* in database.
+Written for Java using Spring boot. 
+
+**Code name**
+
+`updater`
+
+**API**
+
+* Please call 
+`POST /location?latitude={}&longitude={}` 
+to send a request to update specified location in database.
+
+## REST endpoint
+TODO: Description
+
+**Code name**
+`TODO`
+
+**API**
+* Please call `` to.
+
+## Eureka
+This is a Netflix Eureka service built with Spring boot.
+[Here](https://github.com/Netflix/eureka/wiki) is its documentation.
+
+## Translators
+They are a group of services responsible for sending requests to external meteorological services 
+and translating delivered results into *Crodis* format. 
+Each one communicates with another institution, however they share the same API.
+
+*  __Airly translator__
+– It communicates with `TODO` service. It is written in Python language. Code name: `airly`
+*  __ICM translator__
+– It communicates with `TODO` service. It is also written in Python. Code name: `icm`
+*  __Marasm *pseudo*translator__
+– It is a simple test translator that responds with random data. Written in Java using Spring boot. Code name: `marasm`
+
+**API**
+* Please call
+`GET /area?latitude={}&longitude={}&radius={}`
+to get your *Crodis*
+
+Note that `latitude` and `longitude`, and `radius` [in km] are just a hint for the Translator. 
+It may, on its own discretion, return any *Crodis*.
