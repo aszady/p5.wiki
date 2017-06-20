@@ -37,7 +37,7 @@ to make your *Crodis* safe.
 It is responsible for updating the *YACS* database. 
 After being asked for update in a specified point it sends a request to translators 
 and saves delivered *Crodises* in database.
-Written for Java using Spring boot. 
+Written in Java using Spring boot. 
 
 **Code name**
 
