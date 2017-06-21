@@ -1,7 +1,7 @@
 # Services
 There are following services in the project:
 
-## Obliczajka (model #1)
+## Obliczajka
 
 This service is a connection between edge service and database. 
 It is responsible for computations and translations of data from *YACS* database to API-friendly format.
@@ -50,14 +50,34 @@ Written in Java using Spring boot.
 to send a request to update specified location in database.
 
 ## REST endpoint
-TODO: Description
+It is a service responsible for an edge endpoint. 
+After getting a request it sends the coordinates to *Obliczajka* 
+and after getting *Crodis* with meteorological data it responds with it.
 
 **Code name**
-`TODO`
+
+`aitg`
 
 **API**
-* Please call `` to.
-
+* Please call `/api/weather?latitude={}&longitude={}` to send a request. 
+The response would look like this:
+```
+{
+    "result":{
+        "source":"mock",
+        "items":[
+            {
+                "radius":10.0,
+                "longitude":19.912,
+                "latitude":50.068,
+                "conditions":{
+                     "temperature":44.0
+                }
+            }
+        ]
+    }
+}
+```
 ## Eureka
 This is a Netflix Eureka service built with Spring boot.
 [Here](https://github.com/Netflix/eureka/wiki) is its documentation.
