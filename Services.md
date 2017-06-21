@@ -18,7 +18,7 @@ When it does not find a required *Crodis* in database in sends a request to *Upd
 to get your *Crodis*
 
 ## YACS
-*Yet Another Crodis Storage* is database service responsible for keeping recently downloaded meteorological data.
+*Yet Another Crodis Storage* is MongoDB database service responsible for keeping recently downloaded meteorological data.
 It deletes it after 1 hour.
 
 **Code name**
