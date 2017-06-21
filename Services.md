@@ -1,4 +1,4 @@
-# Services
+
 There are following services in the project:
 ![](https://github.com/aszady/p5/blob/master/wiki/diagram.jpg)
 ## Obliczajka
@@ -16,6 +16,19 @@ When it does not find a required *Crodis* in database in sends a request to *Upd
 * Please call:
 `GET /point?latitude={}&longitude={}`
 to get your *Crodis*
+
+## CAS
+*Crodis Access Service* is a proxy over database which asks it for *Crodis* for specified location. 
+If not found it sends a request to updater and then it ask the *YACS* again. Then it responds with an obtained *Crodis*.
+
+**Code name**
+
+`cas`
+
+**API**
+
+Please call:
+`GET on /location?latitude={}&longitude={}` to get your *Crodis*.
 
 ## YACS
 *Yet Another Crodis Storage* is a MongoDB database service responsible for keeping recently downloaded meteorological data.
