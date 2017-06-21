@@ -1,6 +1,6 @@
 # Services
 There are following services in the project:
-
+![](https://github.com/aszady/p5/blob/master/wiki/diagram.jpg)
 ## Obliczajka
 
 This service is a connection between edge service and database. 
