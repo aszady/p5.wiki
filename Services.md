@@ -81,6 +81,7 @@ The response would look like this:
 ## Eureka
 This is a Netflix Eureka service built with Spring boot.
 [Here](https://github.com/Netflix/eureka/wiki) is its documentation.
+All of services (except REST endpoint) register itself, so e.g. REST endpoint can dynamically retrieve address of calculating service.
 
 ## Translators
 They are a group of services responsible for sending requests to external meteorological services 
@@ -101,3 +102,14 @@ to get your *Crodis*
 
 Note that `latitude` and `longitude`, and `radius` [in km] are just a hint for the Translator. 
 It may, on its own discretion, return any *Crodis*.
+
+# Additional services
+
+## Netflix Ribbon
+
+In most of services we have integrated Netflix Ribbon for load balancing. 
+
+## Android mobile app
+
+App connects to REST endpoint and sends coordination - user should see results after little amount of time (that's why storing results are so important).
+Source code is [here](https://github.com/mati14m/p5-adnroid)
