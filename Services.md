@@ -88,11 +88,11 @@ and translating delivered results into *Crodis* format.
 Each one communicates with another institution, however they share the same API.
 
 *  __Airly translator__
-– It communicates with `TODO` service. It is written in Python language. Code name: `airly`
+– It communicates with the [Airly.eu service API](http://apidocs.airly.eu/). It is written in Python language. Code name: `airly`
 *  __ICM translator__
-– It communicates with `TODO` service. It is also written in Python. Code name: `icm`
+– It downloads data from the [ICM Meteo](http://www.meteo.pl/) service. Please note that due to the [terms of service](http://mapy.meteo.pl/faq/), you are not allowed to redistribute data from ICM, unless you have a written permission. It is also written in Python. Code name: `icm`
 *  __Marasm *pseudo*translator__
-– It is a simple test translator that responds with random data. Written in Java using Spring boot. Code name: `marasm`
+– It is a simple test translator that responds with predefined data. Written in Java using Spring boot. Code name: `marasm`
 
 **API**
 * Please call
